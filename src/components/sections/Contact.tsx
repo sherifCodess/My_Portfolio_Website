@@ -12,10 +12,10 @@ export default function Contact() {
           <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_300px] lg:items-end">
             <div>
               <h2 className="max-w-3xl text-4xl font-semibold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-                Have a product to build or an interface to improve?
+                Have a product to build or a system to design?
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-7 text-black/55">
-                I am open to frontend opportunities, collaborations and
+                I am open to full-stack opportunities, collaborations and
                 interesting product work.
               </p>
             </div>

@@ -1,14 +1,14 @@
-# Sherif Abdulazeez — Frontend Portfolio
+# Sherif Abdulazeez — Full-Stack Portfolio
 
-A frontend-centered portfolio built with Next.js, TypeScript, Tailwind CSS, Motion and Lucide React.
+A full-stack engineering portfolio built with Next.js, TypeScript, Tailwind CSS, Motion and Lucide React.
 
 ## Featured projects
 
 - ApplyNow — application tracking and verification platform.
 - SafeNest — collaborative personal-finance planning product.
-- Course Catalog — level-based course discovery platform.
+- DocuChat — AI-powered document Q&A backend (in progress).
 
-The project cards and case studies use the supplied project screenshots. Screenshots are placed inside browser-style presentation frames and may be cropped/resized responsively by the browser without replacing the source visuals.
+The project cards and case studies use the supplied project screenshots inside browser-style frames. DocuChat has no frontend yet, so it uses a terminal-style panel of example API requests (see `terminal` in `src/data/projects.ts`).
 
 ## Run locally
 

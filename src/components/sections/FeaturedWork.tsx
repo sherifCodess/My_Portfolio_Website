@@ -9,7 +9,7 @@ export default function FeaturedWork() {
         <SectionHeading
           eyebrow="Selected work"
           title="Projects built to solve real problems."
-          description="A selection of frontend applications and digital products I have built and contributed to."
+          description="A selection of applications and backend systems I have built and contributed to."
         />
         <div className="mt-16 grid gap-16 md:grid-cols-2 md:gap-x-8 md:gap-y-20">
           {featuredProjects.map((p, i) => (

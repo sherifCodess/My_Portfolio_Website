@@ -3,7 +3,7 @@ import Link from "next/link";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
 
-const stack = ["React", "Next.js", "TypeScript", "JavaScript"];
+const stack = ["React", "Next.js", "TypeScript", "Node.js"];
 
 export default function Hero() {
   return (
@@ -17,7 +17,7 @@ export default function Hero() {
         <div className="grid items-end gap-14 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-20">
           <div>
             <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/45 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-black/50 backdrop-blur">
-              <span className="h-2 w-2 rounded-full bg-[#0f7567]" /> Available for frontend opportunities
+              <span className="h-2 w-2 rounded-full bg-[#0f7567]" /> Available for full-stack opportunities
             </div>
             <h1 className="max-w-5xl text-[3.25rem] font-semibold leading-[0.91] tracking-[-0.06em] sm:text-6xl md:text-7xl lg:text-[6.7rem]">
               I build digital experiences that feel <span className="text-black/35">simple, intentional, and useful.</span>
@@ -29,10 +29,10 @@ export default function Hero() {
           </div>
           <div className="rounded-[1.75rem] border border-black/10 bg-white/55 p-6 shadow-[0_30px_70px_-45px_rgba(0,0,0,.4)] backdrop-blur-xl">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/40">Frontend focus</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/40">Full-stack focus</p>
               <Sparkles size={16} className="text-black/35" />
             </div>
-            <p className="mt-5 text-base leading-7 text-black/60">I turn product ideas and designs into responsive, maintainable web experiences with modern frontend tools.</p>
+            <p className="mt-5 text-base leading-7 text-black/60">I build responsive React interfaces and the Node.js APIs behind them, from the first screen to the database.</p>
             <div className="mt-7 border-t border-black/10 pt-5">
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-black/40">Core stack</p>
               <div className="flex flex-wrap gap-2">{stack.map((item) => <span key={item} className="rounded-full border border-black/10 bg-white/60 px-3 py-1.5 text-xs font-medium">{item}</span>)}</div>

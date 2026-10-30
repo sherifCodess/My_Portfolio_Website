@@ -4,6 +4,16 @@ export type ProjectImage = {
   label: string;
 };
 
+export type TerminalLine = {
+  kind: "cmd" | "out" | "gap";
+  text: string;
+};
+
+export type ProjectTerminal = {
+  title: string;
+  lines: TerminalLine[];
+};
+
 export type Project = {
   id: string;
   slug: string;
@@ -15,11 +25,13 @@ export type Project = {
   role: string;
   team?: string;
   technologies: string[];
-  liveUrl: string;
+  liveUrl?: string;
   githubUrl: string;
   featured: boolean;
   accent: "teal" | "gold" | "blue";
   images: ProjectImage[];
+  status?: string;
+  terminal?: ProjectTerminal;
   problem: string;
   solution: string;
   contribution: string[];

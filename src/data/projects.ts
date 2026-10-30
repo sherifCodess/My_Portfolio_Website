@@ -87,41 +87,60 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: "course-catalog",
-    slug: "course-catalog",
-    title: "Course Catalog",
-    category: "Learning Platform",
+    id: "docuchat",
+    slug: "docuchat",
+    title: "DocuChat",
+    category: "AI Backend",
     year: "2026",
+    status: "In progress",
     shortDescription:
-      "A course discovery platform that helps learners choose resources based on their current level and learn at their own pace.",
+      "An AI-powered document Q&A backend. Users add documents and start conversations about them through a secure REST API with role-based access.",
     description:
-      "Course Catalog organizes courses across different levels so learners can quickly find resources that match where they are in their learning journey.",
-    role: "Frontend Developer",
-    technologies: ["React", "JavaScript", "Vite"],
-    liveUrl: "https://course-catalog-rust.vercel.app",
-    githubUrl: "https://github.com/sherifCodess/course-catalog.git",
+      "DocuChat is a backend API for asking questions about your own documents. Users sign up, add documents and hold conversations through a layered Express service with token authentication, role-based permissions and interactive API docs. It is still being built, and there is no frontend yet.",
+    role: "Backend Developer",
+    technologies: ["Node.js", "Express", "TypeScript", "Prisma", "JWT", "BullMQ"],
+    githubUrl: "https://github.com/sherifCodess/DocuChat.git",
     featured: true,
     accent: "blue",
-    images: [
-      { src: "/images/projects/course-home.png", alt: "Course Catalog home page", label: "Course discovery" },
-      { src: "/images/projects/course-beginner.png", alt: "Course Catalog beginner courses", label: "Level-based browsing" }
-    ],
+    images: [],
+    terminal: {
+      title: "docuchat-api: example requests",
+      lines: [
+        { kind: "cmd", text: "curl -X POST localhost:3000/api/v1/auth/login \\" },
+        { kind: "cmd", text: "  -H \"Content-Type: application/json\" \\" },
+        { kind: "cmd", text: "  -d '{\"email\":\"user@example.com\",\"password\":\"********\"}'" },
+        { kind: "out", text: "{ \"accessToken\": \"eyJ...\", \"refreshToken\": \"...\", \"user\": { ... } }" },
+        { kind: "gap", text: "" },
+        { kind: "cmd", text: "curl -X POST localhost:3000/api/v1/documents \\" },
+        { kind: "cmd", text: "  -H \"Authorization: Bearer $TOKEN\" \\" },
+        { kind: "cmd", text: "  -d '{\"title\":\"Q3 Report\",\"content\":\"...\"}'" },
+        { kind: "out", text: "201 { \"success\": true, \"data\": { \"status\": \"pending\", ... } }" },
+        { kind: "gap", text: "" },
+        { kind: "cmd", text: "curl -X POST localhost:3000/api/v1/conversations/$ID/messages \\" },
+        { kind: "cmd", text: "  -H \"Authorization: Bearer $TOKEN\" \\" },
+        { kind: "cmd", text: "  -d '{\"content\":\"Summarise the key findings\"}'" },
+        { kind: "out", text: "201 { \"success\": true, \"data\": { ... } }" }
+      ]
+    },
     problem:
-      "Learners can struggle to decide what to learn next when educational resources are not organized around their current skill level.",
+      "Answering questions about a document means managing who can see it, tracking it as it is processed and keeping the conversation history that goes with it.",
     solution:
-      "Course Catalog presents courses by level, giving learners a focused way to discover appropriate resources and learn at their own pace.",
+      "DocuChat separates the API into routes, services and a database layer, so authentication, permissions, documents and conversations each have a clear place and can be tested on their own.",
     contribution: [
-      "Built the frontend application.",
-      "Created the course discovery experience.",
-      "Implemented level-based organization.",
-      "Built reusable responsive interface components."
+      "Designed and built the API with a routes, services and database layered structure.",
+      "Implemented registration, login and refresh-token rotation with JWT.",
+      "Added role-based permissions that control access to each endpoint.",
+      "Built document and conversation endpoints with validation, pagination and search.",
+      "Documented the API with Swagger and wrote unit and integration tests."
     ],
     features: [
-      "Course discovery",
-      "Level-based organization",
-      "Course browsing",
-      "Responsive interface",
-      "Self-paced learning"
+      "JWT authentication with refresh tokens",
+      "Role-based permissions",
+      "Document management with status tracking",
+      "Conversations and messages",
+      "Request validation",
+      "Interactive Swagger API docs",
+      "Unit and integration tests"
     ]
   }
 ];

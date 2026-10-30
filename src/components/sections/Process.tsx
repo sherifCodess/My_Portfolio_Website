@@ -9,17 +9,17 @@ const steps = [
   [
     "02",
     "Design",
-    "I translate product requirements or Figma designs into a clear responsive interface.",
+    "I turn requirements or Figma designs into a clear interface, and plan the data and API endpoints behind it.",
   ],
   [
     "03",
     "Build",
-    "I build with reusable components, clean state management and modern frontend practices.",
+    "I build reusable components and layered APIs, with validation, authentication and clean state management.",
   ],
   [
     "04",
     "Refine",
-    "I test, polish responsive behavior and improve the details that make the interface feel complete.",
+    "I test across the stack, polish responsive behavior and improve the details that make the product feel complete.",
   ],
 ];
 export default function Process() {

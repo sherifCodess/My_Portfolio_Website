@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container";
 import { projects } from "@/data/projects";
+import TerminalPreview from "@/components/projects/TerminalPreview";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -21,12 +22,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_300px]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-black/40">{project.category} · {project.year}</p>
+            <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-black/40">{project.category} · {project.year}{project.status && <span className="rounded-full border border-[#0f7567]/30 bg-[#0f7567]/10 px-2.5 py-0.5 text-[10px] tracking-[0.12em] text-[#0f7567]">{project.status}</span>}</p>
             <h1 className="mt-5 text-5xl font-semibold tracking-[-0.055em] sm:text-7xl">{project.title}</h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-black/55">{project.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-medium text-white">Live project <ArrowUpRight size={16} /></a>
-              <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 py-3 text-sm font-medium">GitHub <ArrowUpRight size={16} /></a>
+              {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-medium text-white">Live project <ArrowUpRight size={16} /></a>}
+              <a href={project.githubUrl} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium ${project.liveUrl ? "border border-black/10 bg-white/60" : "bg-black text-white"}`}>GitHub <ArrowUpRight size={16} /></a>
             </div>
           </div>
           <aside className="h-fit rounded-3xl border border-black/10 bg-white/50 p-6 shadow-sm backdrop-blur">
@@ -38,6 +39,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
 
         <div className="mt-16 grid gap-6">
+          {project.terminal && (
+            <div className="overflow-hidden rounded-[2rem] border border-black/10 bg-[#1b1b1b] shadow-[0_35px_80px_-45px_rgba(0,0,0,.5)]">
+              <TerminalPreview terminal={project.terminal} />
+            </div>
+          )}
           {project.images.map((image, index) => (
             <figure key={image.src} className={`overflow-hidden rounded-[2rem] border border-black/10 bg-[#1b1b1b] p-4 shadow-[0_35px_80px_-45px_rgba(0,0,0,.5)] ${index === 1 ? "md:ml-[8%]" : ""}`}>
               <div className="mb-3 flex items-center gap-1.5 px-1"><span className="h-2.5 w-2.5 rounded-full bg-white/20" /><span className="h-2.5 w-2.5 rounded-full bg-white/20" /><span className="h-2.5 w-2.5 rounded-full bg-white/20" /><span className="ml-2 text-[10px] uppercase tracking-[0.16em] text-white/35">{image.label}</span></div>

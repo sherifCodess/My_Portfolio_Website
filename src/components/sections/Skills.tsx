@@ -6,18 +6,12 @@ const groups = [
     items: ["React", "Next.js", "TypeScript", "JavaScript", "Responsive UI"],
   },
   {
-    title: "Product & UI",
-    items: [
-      "Figma to Code",
-      "Reusable Components",
-      "API Integration",
-      "Navigation",
-      "Accessibility",
-    ],
+    title: "Backend",
+    items: ["Node.js", "Express", "Prisma", "REST APIs", "JWT Authentication"],
   },
   {
     title: "Tools",
-    items: ["Git & GitHub", "Vite", "Tailwind CSS", "Testing", "Vercel"],
+    items: ["Git & GitHub", "Tailwind CSS", "Vite", "Testing", "Vercel"],
   },
 ];
 export default function Skills() {
@@ -26,8 +20,8 @@ export default function Skills() {
       <Container>
         <SectionHeading
           eyebrow="Capabilities"
-          title="A modern frontend toolkit, used with purpose."
-          description="I focus on technologies and practices that help me turn product ideas and designs into polished, maintainable interfaces."
+          title="A full-stack toolkit, used with purpose."
+          description="I focus on technologies and practices that help me take a product from interface to API, with code that stays maintainable."
         />
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {groups.map((g) => (
