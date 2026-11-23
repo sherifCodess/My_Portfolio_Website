@@ -10,28 +10,34 @@ export const projects: Project[] = [
     shortDescription:
       "A complete application-tracking experience that takes users from submission to status updates and final administrative verification.",
     description:
-      "ApplyNow is a full frontend application flow for managing submissions, tracking application status and giving administrators a focused review workflow.",
-    role: "Frontend Developer",
-    technologies: ["React", "JavaScript", "Tailwind CSS", "React Router", "Context API", "Axios", "Vitest"],
+      "ApplyNow is a fullstack application for managing submissions, tracking application status and giving administrators a focused review workflow.",
+    technologies: ["React", "Node.js", "Express", "PostgreSQL", "TypeScript", "Prisma ORM", "Tailwind CSS"],
+    stack: [
+      { label: "Frontend", items: ["React", "JavaScript", "Vite", "Tailwind CSS", "React Router", "Context API", "Axios"] },
+      { label: "Backend", items: ["Node.js", "TypeScript", "Express", "Zod", "Prisma ORM", "PostgreSQL", "Server-managed sessions"] }
+    ],
     liveUrl: "https://apply-now-three.vercel.app",
     githubUrl: "https://github.com/sherifCodess/ApplyNow.git",
     featured: true,
     accent: "teal",
     images: [
-      { src: "/images/projects/applynow-home.png", alt: "ApplyNow application interface", label: "Application flow" },
-      { src: "/images/projects/applynow-admin.png", alt: "ApplyNow admin dashboard", label: "Admin dashboard" }
+      { src: "/images/projects/applynow-home.png", alt: "ApplyNow landing page", label: "Landing page" },
+      { src: "/images/projects/applynow-signin.png", alt: "ApplyNow sign in page", label: "Sign in" }
     ],
     problem:
       "Applicants need a clear journey from starting an application to understanding exactly where their submission stands, while administrators need a practical review workflow.",
     solution:
       "ApplyNow connects the application journey, status tracking and administrative review into one responsive interface with clear navigation and shared application state.",
+    contributionHeading: "Problems I solved",
     contribution: [
-      "Designed and implemented the frontend application experience.",
+      "Designed and built the application end to end, from the React interface to the Express API.",
       "Built the multi-step application flow and validation.",
       "Implemented applicant and administrative dashboard interfaces.",
-      "Integrated frontend API requests with Axios and JSON Server during development.",
+      "Built the Express and TypeScript backend API on PostgreSQL with Prisma ORM, replacing the mock JSON Server with a real database and version-controlled migrations.",
+      "Implemented server-managed session authentication with HTTP-only cookies, Argon2 password hashing, email verification and role-based access for students and admins.",
+      "Connected the React frontend to the live API through an Axios client, validating requests with Zod and enforcing the one-pending-application rule in both the API and the database.",
       "Implemented routing and reusable components.",
-      "Added frontend tests for important validation and application behavior."
+      "Wrote automated tests across the stack with Vitest, React Testing Library and Supertest, covering form validation, authentication, sessions and authorization."
     ],
     features: [
       "Application submission",

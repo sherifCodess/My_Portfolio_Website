@@ -31,10 +31,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
           <aside className="h-fit rounded-3xl border border-black/10 bg-white/50 p-6 shadow-sm backdrop-blur">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/40">Role</p><p className="mt-2 font-medium">{project.role}</p>
+            {project.role && <><p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/40">Role</p><p className="mt-2 font-medium">{project.role}</p></>}
             {project.team && <><p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-black/40">Team</p><p className="mt-2 font-medium">{project.team}</p></>}
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-black/40">Stack</p>
-            <div className="mt-3 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="rounded-full border border-black/10 bg-white/60 px-3 py-1 text-xs">{tech}</span>)}</div>
+            <p className={`${project.role || project.team ? "mt-6 " : ""}text-xs font-semibold uppercase tracking-[0.16em] text-black/40`}>Stack</p>
+            {project.stack ? (
+              project.stack.map((group) => (
+                <div key={group.label} className="mt-4">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-black/35">{group.label}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">{group.items.map((tech) => <span key={tech} className="rounded-full border border-black/10 bg-white/60 px-3 py-1 text-xs">{tech}</span>)}</div>
+                </div>
+              ))
+            ) : (
+              <div className="mt-3 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="rounded-full border border-black/10 bg-white/60 px-3 py-1 text-xs">{tech}</span>)}</div>
+            )}
           </aside>
         </div>
 
@@ -60,7 +69,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
 
         <div className="grid gap-16 border-t border-black/10 py-16 lg:grid-cols-2">
-          <section><p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/40">My contribution</p><ul className="mt-6 space-y-4">{project.contribution.map((item) => <li key={item} className="border-b border-black/10 pb-4 text-base text-black/65">{item}</li>)}</ul></section>
+          <section><p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/40">{project.contributionHeading ?? "My contribution"}</p><ul className="mt-6 space-y-4">{project.contribution.map((item) => <li key={item} className="border-b border-black/10 pb-4 text-base text-black/65">{item}</li>)}</ul></section>
           <section><p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/40">Key features</p><ul className="mt-6 space-y-4">{project.features.map((item) => <li key={item} className="border-b border-black/10 pb-4 text-base text-black/65">{item}</li>)}</ul></section>
         </div>
       </Container>

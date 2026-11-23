@@ -22,9 +22,10 @@ export type Project = {
   year: string;
   shortDescription: string;
   description: string;
-  role: string;
+  role?: string;
   team?: string;
   technologies: string[];
+  stack?: { label: string; items: string[] }[];
   liveUrl?: string;
   githubUrl: string;
   featured: boolean;
@@ -34,6 +35,7 @@ export type Project = {
   terminal?: ProjectTerminal;
   problem: string;
   solution: string;
+  contributionHeading?: string;
   contribution: string[];
   features: string[];
 };
