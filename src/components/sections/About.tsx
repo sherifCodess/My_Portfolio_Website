@@ -25,7 +25,7 @@ export default function About() {
             <p className="mt-5 text-base leading-7 text-white/60">
               My experience includes independent builds and collaboration on
               products such as SafeNest and ApplyNow, and I am currently
-              building DocuChat, a document Q&amp;A backend.
+              building DocuChat, a document research app.
             </p>
             <div className="mt-8">
               <Button href="#contact" variant="secondary">

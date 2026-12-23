@@ -96,19 +96,22 @@ export const projects: Project[] = [
     id: "docuchat",
     slug: "docuchat",
     title: "DocuChat",
-    category: "AI Backend",
+    category: "AI Document Research",
     year: "2026",
     status: "In progress",
     shortDescription:
-      "An AI-powered document Q&A backend. Users add documents and start conversations about them through a secure REST API with role-based access.",
+      "An AI document research workspace. Add PDF, text or Markdown files and ask questions about them, with a React interface on an Express API.",
     description:
-      "DocuChat is a backend API for asking questions about your own documents. Users sign up, add documents and hold conversations through a layered Express service with token authentication, role-based permissions and interactive API docs. It is still being built, and there is no frontend yet.",
-    role: "Backend Developer",
-    technologies: ["Node.js", "Express", "TypeScript", "Prisma", "JWT", "BullMQ"],
+      "DocuChat is a full-stack workspace for asking questions about your own documents. A React frontend handles uploads, conversations and research, backed by an Express API with token authentication and role-based permissions. It is still in progress, and live AI is limited to approved demo accounts.",
+    role: "Full-Stack Developer",
+    technologies: ["React", "TypeScript", "Node.js", "Express", "Prisma", "JWT", "BullMQ", "PostgreSQL"],
+    liveUrl: "https://docuchat-workspace.pages.dev",
     githubUrl: "https://github.com/sherifCodess/DocuChat.git",
     featured: true,
     accent: "blue",
-    images: [],
+    images: [
+      { src: "/images/projects/docuchat-workspace.png", alt: "DocuChat workspace with a question box and document library", label: "Workspace" }
+    ],
     terminal: {
       title: "docuchat-api: example requests",
       lines: [
@@ -133,6 +136,7 @@ export const projects: Project[] = [
     solution:
       "DocuChat separates the API into routes, services and a database layer, so authentication, permissions, documents and conversations each have a clear place and can be tested on their own.",
     contribution: [
+      "Built the React workspace for uploading documents, asking questions and browsing conversations.",
       "Designed and built the API with a routes, services and database layered structure.",
       "Implemented registration, login and refresh-token rotation with JWT.",
       "Added role-based permissions that control access to each endpoint.",
