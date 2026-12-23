@@ -112,25 +112,6 @@ export const projects: Project[] = [
     images: [
       { src: "/images/projects/docuchat-workspace.png", alt: "DocuChat workspace with a question box and document library", label: "Workspace" }
     ],
-    terminal: {
-      title: "docuchat-api: example requests",
-      lines: [
-        { kind: "cmd", text: "curl -X POST localhost:3000/api/v1/auth/login \\" },
-        { kind: "cmd", text: "  -H \"Content-Type: application/json\" \\" },
-        { kind: "cmd", text: "  -d '{\"email\":\"user@example.com\",\"password\":\"********\"}'" },
-        { kind: "out", text: "{ \"accessToken\": \"eyJ...\", \"refreshToken\": \"...\", \"user\": { ... } }" },
-        { kind: "gap", text: "" },
-        { kind: "cmd", text: "curl -X POST localhost:3000/api/v1/documents \\" },
-        { kind: "cmd", text: "  -H \"Authorization: Bearer $TOKEN\" \\" },
-        { kind: "cmd", text: "  -d '{\"title\":\"Q3 Report\",\"content\":\"...\"}'" },
-        { kind: "out", text: "201 { \"success\": true, \"data\": { \"status\": \"pending\", ... } }" },
-        { kind: "gap", text: "" },
-        { kind: "cmd", text: "curl -X POST localhost:3000/api/v1/conversations/$ID/messages \\" },
-        { kind: "cmd", text: "  -H \"Authorization: Bearer $TOKEN\" \\" },
-        { kind: "cmd", text: "  -d '{\"content\":\"Summarise the key findings\"}'" },
-        { kind: "out", text: "201 { \"success\": true, \"data\": { ... } }" }
-      ]
-    },
     problem:
       "Answering questions about a document means managing who can see it, tracking it as it is processed and keeping the conversation history that goes with it.",
     solution:
